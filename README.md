@@ -37,6 +37,10 @@ Read the install instructions below...
    -r is an option to let pip install from a requirements file
 3. Copy the script into the path where the DBF files are, then execute the script via the command-line.
 
+If a table uses memo fields, keep its matching `.dbt` or `.fpt` file in the same directory
+as the `.dbf` file (for example, `orders.dbf` and `orders.dbt`). If the memo file is missing,
+the converter skips that table to avoid losing memo data and continues with the remaining files.
+
 <!-- LICENSE -->
 
 ## License

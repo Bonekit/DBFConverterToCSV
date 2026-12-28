@@ -38,7 +38,7 @@ def main():
                 # Try to load the DBF file
                 try:
                     table = dbfread.DBF(full_path, encoding="windows-1252", ignore_missing_memofile=False)
-                except dbfread.exceptions.DBFNotFound as dbf_exc:
+                except (dbfread.exceptions.DBFNotFound, dbfread.exceptions.MissingMemoFile) as dbf_exc:
                     print("Error occurred: \n{file} \n{error}".format(file=filename, error=dbf_exc))
                     cnt_errors += 1
                     continue
